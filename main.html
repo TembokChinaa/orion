@@ -1,1 +1,1112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#030614" />
+  <meta name="description" content="Midnight Reverie — lukisan langit malam dengan galaksi, nebula, dan bulan purnama bercahaya." />
+  <title>Midnight Reverie — A Painted Night Sky</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --night: #000105;
+      --moon-white: #fffdf7;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: var(--night);
+      overscroll-behavior: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      position: fixed;
+      inset: 0;
+      min-height: 100svh;
+      isolation: isolate;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    .universe {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 88% 39% at 51% 49%, rgba(35, 48, 79, .052), transparent 76%),
+        radial-gradient(ellipse 72% 42% at 11% 39%, rgba(17, 34, 59, .030), transparent 80%),
+        radial-gradient(ellipse 70% 44% at 89% 62%, rgba(39, 33, 64, .028), transparent 82%),
+        radial-gradient(ellipse 58% 35% at 50% 100%, rgba(11, 22, 43, .045), transparent 80%),
+        linear-gradient(152deg, #000105 0%, #010209 28%, #02040d 53%, #03030c 76%, #000105 100%);
+    }
+
+    /* Lembaran nebula paling jauh: warna lembut yang menyatu dengan langit. */
+    .deep-nebula,
+    .nebula,
+    .nebula-filament,
+    .distant-haze,
+    .galaxy-veil {
+      position: absolute;
+      inset: -28%;
+      pointer-events: none;
+      transform-origin: 50% 50%;
+    }
+
+    .deep-nebula {
+      opacity: .145;
+      filter: blur(124px) saturate(48%) brightness(.46);
+      transform: rotate(-20deg) scale(1.12);
+      background:
+        radial-gradient(ellipse 38% 17% at 3% 51%, rgba(54, 117, 163, .25), transparent 86%),
+        radial-gradient(ellipse 40% 19% at 23% 46%, rgba(91, 104, 164, .22), transparent 87%),
+        radial-gradient(ellipse 44% 20% at 46% 51%, rgba(151, 132, 177, .20), transparent 88%),
+        radial-gradient(ellipse 42% 19% at 70% 47%, rgba(83, 131, 174, .23), transparent 87%),
+        radial-gradient(ellipse 38% 17% at 96% 50%, rgba(128, 99, 154, .19), transparent 87%),
+        radial-gradient(ellipse 36% 16% at 52% 64%, rgba(50, 91, 143, .15), transparent 88%);
+      animation: nebula-drift 176s ease-in-out infinite alternate;
+    }
+
+    .nebula {
+      opacity: .135;
+      filter: blur(104px) saturate(48%) brightness(.48);
+      transform: rotate(-20deg) scale(1.08);
+      background:
+        radial-gradient(ellipse 38% 15% at 4% 49%, rgba(86, 144, 187, .13), transparent 83%),
+        radial-gradient(ellipse 40% 17% at 26% 52%, rgba(119, 113, 173, .15), transparent 84%),
+        radial-gradient(ellipse 43% 18% at 49% 48%, rgba(145, 132, 171, .11), transparent 85%),
+        radial-gradient(ellipse 42% 17% at 72% 51%, rgba(105, 146, 184, .16), transparent 85%),
+        radial-gradient(ellipse 37% 15% at 96% 47%, rgba(139, 111, 164, .13), transparent 85%),
+        linear-gradient(180deg, transparent 31%, rgba(104, 143, 182, .025) 43%, rgba(186, 171, 201, .045) 50%, rgba(108, 147, 185, .026) 58%, transparent 69%);
+      animation: nebula-drift 192s ease-in-out infinite alternate-reverse;
+    }
+
+    .nebula-filament {
+      opacity: .036;
+      filter: blur(60px) brightness(.52);
+      transform: rotate(-20deg) scale(1.1);
+      background:
+        linear-gradient(180deg, transparent 34%, rgba(133, 156, 195, .025) 42%, rgba(211, 198, 220, .15) 49%, rgba(126, 159, 195, .12) 55%, transparent 66%),
+        linear-gradient(180deg, transparent 39%, rgba(169, 190, 219, .07) 47%, transparent 57%),
+        radial-gradient(ellipse 43% 5% at 43% 49%, rgba(220, 209, 228, .20), transparent 79%),
+        radial-gradient(ellipse 35% 5% at 72% 51%, rgba(158, 193, 224, .18), transparent 80%);
+    }
+
+    .distant-haze {
+      opacity: .13;
+      filter: blur(102px) saturate(58%) brightness(.62);
+      transform: rotate(15deg) scale(1.15);
+      background:
+        radial-gradient(ellipse 42% 12% at 16% 18%, rgba(25, 63, 108, .26), transparent 78%),
+        radial-gradient(ellipse 37% 13% at 86% 83%, rgba(68, 43, 104, .24), transparent 80%),
+        radial-gradient(ellipse 33% 11% at 77% 17%, rgba(54, 93, 139, .16), transparent 80%);
+    }
+
+    /* Pita galaksi utama: sapuan lebar dan menyatu, bukan kumpulan cahaya terpisah. */
+    .galaxy-veil {
+      position: absolute;
+      inset: -34%;
+      pointer-events: none;
+      transform: rotate(-20deg) scale(1.12);
+      transform-origin: 50% 50%;
+      opacity: .225;
+      filter: blur(116px) saturate(46%) brightness(.44);
+      background:
+        radial-gradient(ellipse 42% 22% at 3% 50%, rgba(58, 119, 164, .21), transparent 88%),
+        radial-gradient(ellipse 44% 24% at 25% 47%, rgba(94, 107, 164, .19), transparent 89%),
+        radial-gradient(ellipse 48% 25% at 49% 51%, rgba(133, 119, 158, .15), transparent 90%),
+        radial-gradient(ellipse 45% 23% at 73% 48%, rgba(100, 139, 177, .20), transparent 89%),
+        radial-gradient(ellipse 41% 22% at 98% 50%, rgba(132, 104, 157, .17), transparent 89%),
+        linear-gradient(180deg, transparent 25%, rgba(91, 130, 170, .035) 41%, rgba(167, 156, 190, .075) 51%, rgba(111, 145, 177, .045) 62%, transparent 77%),
+        linear-gradient(180deg, transparent 28%, rgba(93, 140, 181, .035) 43%, rgba(177, 159, 192, .052) 51%, rgba(101, 143, 181, .033) 61%, transparent 75%);
+      animation: galaxy-breathe 224s ease-in-out infinite alternate;
+    }
+
+    .galaxy-veil::before,
+    .galaxy-veil::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: 50%;
+    }
+
+    .galaxy-veil::before {
+      background:
+        linear-gradient(180deg, transparent 31%, rgba(190, 180, 210, .085) 44%, rgba(203, 194, 218, .13) 50%, rgba(115, 157, 193, .075) 58%, transparent 72%),
+        radial-gradient(ellipse 82% 20% at 52% 50%, rgba(169, 185, 211, .16), transparent 84%);
+      filter: blur(24px);
+      opacity: .72;
+      mask-image: linear-gradient(90deg, transparent 1%, #000 12%, #000 88%, transparent 99%);
+    }
+
+    .galaxy-veil::after {
+      inset: 8% -3%;
+      background:
+        radial-gradient(ellipse 35% 7% at 32% 50%, rgba(96, 154, 190, .12), transparent 84%),
+        radial-gradient(ellipse 34% 8% at 70% 48%, rgba(188, 159, 199, .11), transparent 84%);
+      filter: blur(38px);
+      opacity: .68;
+    }
+
+    /* Tirai aurora tipis: sapuan warna vertikal yang membuat langit terasa monumental. */
+    .aurora-field {
+      position: absolute;
+      z-index: 1;
+      inset: -12% -18%;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: .032;
+      filter: blur(72px) saturate(58%) brightness(.60);
+      mix-blend-mode: screen;
+      animation: aurora-drift 188s ease-in-out infinite alternate;
+    }
+    .aurora-field::before,
+    .aurora-field::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(106deg, transparent 8%, rgba(87, 136, 170, .00) 17%, rgba(91, 136, 178, .075) 22%, rgba(133, 147, 202, .065) 27%, transparent 35%),
+        linear-gradient(112deg, transparent 26%, rgba(106, 145, 190, .075) 34%, rgba(139, 130, 188, .075) 39%, transparent 47%),
+        linear-gradient(104deg, transparent 52%, rgba(111, 148, 182, .065) 60%, rgba(151, 132, 183, .060) 65%, transparent 74%),
+        linear-gradient(116deg, transparent 68%, rgba(94, 127, 174, .065) 75%, transparent 83%);
+      mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.6) 32%, transparent 73%);
+    }
+    .aurora-field::after {
+      transform: translateX(5%) scaleY(.82);
+      opacity: .62;
+      filter: blur(15px);
+      background:
+        linear-gradient(100deg, transparent 12%, rgba(182, 157, 220, .08) 20%, transparent 29%),
+        linear-gradient(108deg, transparent 43%, rgba(109, 192, 199, .09) 51%, transparent 59%),
+        linear-gradient(114deg, transparent 73%, rgba(148, 141, 190, .060) 81%, transparent 89%);
+    }
+    .painterly-glow {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 76% 25% at 50% 91%, rgba(54, 78, 116, .045), transparent 82%),
+        radial-gradient(ellipse 48% 18% at 14% 53%, rgba(48, 78, 108, .022), transparent 84%),
+        radial-gradient(ellipse 46% 19% at 88% 39%, rgba(83, 73, 119, .024), transparent 86%);
+      mix-blend-mode: screen;
+      animation: glow-drift 172s ease-in-out infinite alternate;
+    }
+
+    .night-grade {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(145deg, rgba(0, 1, 7, .64), rgba(1, 3, 12, .43) 43%, rgba(0, 1, 7, .67)),
+        radial-gradient(ellipse at 50% 48%, transparent 18%, rgba(0, 1, 8, .53) 100%);
+    }
+
+    #skyCanvas {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* Kleiner purnama polos: tidak ada kawah, noise, maupun tekstur. */
+    .moon-aura {
+      position: absolute;
+      z-index: 3;
+      left: 50%;
+      top: 49%;
+      width: min(34vw, 132px);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle,
+        rgba(255, 252, 242, .12) 0%,
+        rgba(221, 231, 249, .075) 25%,
+        rgba(151, 174, 214, .040) 48%,
+        rgba(115, 139, 181, .016) 64%,
+        transparent 76%);
+      filter: blur(16px);
+      animation: aura-breathe 10s ease-in-out infinite;
+    }
+
+    .moon {
+      position: absolute;
+      z-index: 4;
+      left: 50%;
+      top: 49%;
+      width: clamp(29px, 8vw, 36px);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      pointer-events: none;
+      background: #fffefa;
+      box-shadow:
+        0 0 4px 1px rgba(255, 255, 250, .96),
+        0 0 10px 2px rgba(238, 242, 251, .58),
+        0 0 22px 6px rgba(194, 209, 237, .22),
+        0 0 42px 11px rgba(143, 168, 210, .10);
+      animation: moon-float 12s ease-in-out infinite;
+    }
+
+    .moon::after {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: inherit;
+      border: 1px solid rgba(255, 255, 255, .72);
+      opacity: .72;
+    }
+
+    .moon-flare {
+      position: absolute;
+      z-index: 2;
+      left: 50%;
+      top: 49%;
+      width: 2px;
+      height: 2px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      background: #fff;
+      box-shadow: 0 0 10px 4px rgba(255, 250, 235, .34), 0 0 31px 10px rgba(211, 224, 247, .11);
+      pointer-events: none;
+    }
+
+    .edge-shade {
+      position: absolute;
+      z-index: 5;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(0, 2, 8, .54), transparent 22%, transparent 76%, rgba(0, 2, 8, .60)),
+        radial-gradient(ellipse at center, transparent 25%, rgba(1, 3, 11, .34) 67%, rgba(0, 1, 7, .70) 116%);
+    }
+
+    .grain {
+      position: absolute;
+      z-index: 6;
+      inset: -45%;
+      pointer-events: none;
+      opacity: .010;
+      mix-blend-mode: soft-light;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.7'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+      transform: translateZ(0);
+    }
+
+    .touch-glow {
+      position: absolute;
+      z-index: 7;
+      width: 18px;
+      height: 18px;
+      left: 50%;
+      top: 49%;
+      border: 1px solid rgba(239, 238, 255, .32);
+      border-radius: 50%;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(.4);
+      pointer-events: none;
+    }
+
+    .touch-glow.active { animation: touch-ring 1.35s ease-out forwards; }
+
+    @keyframes aura-breathe {
+      0%, 100% { opacity: .62; transform: translate(-50%, -50%) scale(.92); }
+      50% { opacity: 1; transform: translate(-50%, -50%) scale(1.12); }
+    }
+
+    @keyframes moon-float {
+      0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+      50% { transform: translate(-50%, -50%) translateY(-3px); }
+    }
+
+    @keyframes nebula-drift {
+      from { translate: -0.32% -0.22%; }
+      to { translate: 0.38% 0.28%; }
+    }
+    @keyframes aurora-drift {
+      from { transform: translate3d(-.45%, -.38%, 0) scale(1); opacity: .026; }
+      to { transform: translate3d(.48%, .42%, 0) scale(1.018); opacity: .039; }
+    }
+    @keyframes glow-drift {
+      from { transform: translate3d(-.45%, .24%, 0); opacity: .34; }
+      to { transform: translate3d(.45%, -.24%, 0); opacity: .48; }
+    }
+    @keyframes galaxy-breathe {
+      0% { opacity: .25; transform: rotate(-20deg) scale(1.105) translate3d(-.62%, .22%, 0); }
+      50% { opacity: .29; transform: rotate(-20deg) scale(1.115) translate3d(.08%, -.12%, 0); }
+      100% { opacity: .26; transform: rotate(-20deg) scale(1.11) translate3d(.62%, .20%, 0); }
+    }
+
+    @keyframes touch-ring {
+      0% { opacity: .55; transform: translate(-50%, -50%) scale(.4); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(14); }
+    }
+
+    @media (max-height: 620px) {
+      .moon { width: 31px; }
+      .moon-aura { width: 112px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .moon, .moon-aura, .deep-nebula, .nebula, .aurora-field, .painterly-glow, .galaxy-veil { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="universe" aria-label="Lukisan langit malam dengan bulan purnama kecil dan galaksi">
+    <div class="distant-haze" aria-hidden="true"></div>
+    <div class="galaxy-veil" aria-hidden="true"></div>
+    <div class="aurora-field" aria-hidden="true"></div>
+    <div class="painterly-glow" aria-hidden="true"></div>
+    <div class="deep-nebula" aria-hidden="true"></div>
+    <div class="nebula" aria-hidden="true"></div>
+    <div class="nebula-filament" aria-hidden="true"></div>
+    <div class="night-grade" aria-hidden="true"></div>
+    <canvas id="skyCanvas" aria-hidden="true"></canvas>
+    <div class="moon-aura" aria-hidden="true"></div>
+    <div class="moon-flare" aria-hidden="true"></div>
+    <div class="moon" aria-hidden="true"></div>
+    <div class="touch-glow" id="touchGlow" aria-hidden="true"></div>
+    <div class="edge-shade" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+  </main>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const canvas = document.getElementById('skyCanvas');
+      const ctx = canvas.getContext('2d', { alpha: true });
+      const touchGlow = document.getElementById('touchGlow');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const TAU = Math.PI * 2;
+      let w = 0, h = 0, dpr = 1;
+      let stars = [], dust = [], clouds = [], skyClouds = [], clusters = [], wisps = [];
+      let nebulaCanvas = document.createElement('canvas');
+      let nctx = nebulaCanvas.getContext('2d', { alpha: true });
+      let spinStart = -1, shooting = null, nextShoot = 0, lastFrame = 0;
+
+      function rng(seed) {
+        let s = seed >>> 0;
+        return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+      }
+      const random = rng(12052026);
+      function gaussian() {
+        return (random() + random() + random() + random() - 2) * 1.15;
+      }
+
+      function bandPoint(along, across = 0) {
+        // Satu-satunya pita galaksi mengalir dari kiri-bawah ke kanan-atas, tepat melewati bulan.
+        const bend = Math.sin(along * Math.PI * 2) * .018
+          + Math.sin(along * Math.PI * 4) * .006;
+        return {
+          x: (.02 + along * .96) * w,
+          y: (.68 - along * .36 + bend + across) * h
+        };
+      }
+
+
+      function makeScene() {
+        stars = [];
+        dust = [];
+        clouds = [];
+        skyClouds = [];
+        clusters = [];
+        wisps = [];
+
+        // Sebarkan bintang pada lingkaran yang mencakup seluruh diagonal layar.
+        // Saat bidang bintang berputar 360 derajat, sudut layar tetap berada di dalam
+        // area bintang sehingga tidak muncul bidang kosong di tepi atau sudut.
+        const desiredScreenCount = Math.round(Math.min(2200, Math.max(1100, w * h / 520)));
+        const circleAreaRatio = (Math.PI / 4) * ((w * w + h * h) / Math.max(1, w * h));
+        const starCount = Math.min(5400, Math.max(desiredScreenCount,
+          Math.round(desiredScreenCount * circleAreaRatio)));
+        const spinRadius = Math.hypot(w, h) * .5;
+        const ringCount = Math.max(1, Math.round(Math.sqrt(starCount / Math.PI)));
+
+        // Cincin konsentris berjarak rata dengan jumlah bintang bertambah ke luar.
+        // Pola ini menjaga kepadatan stabil dan menghindari gerombolan acak yang besar.
+        for (let ring = 0; ring < ringCount; ring++) {
+          const ringStart = Math.floor(starCount * ring * ring / (ringCount * ringCount));
+          const ringEnd = Math.floor(starCount * (ring + 1) * (ring + 1) / (ringCount * ringCount));
+          const starsInRing = ringEnd - ringStart;
+          const innerRadius = spinRadius * ring / ringCount;
+          const outerRadius = spinRadius * (ring + 1) / ringCount;
+          const angleStep = TAU / starsInRing;
+          const ringOffset = random() * angleStep;
+
+          for (let j = 0; j < starsInRing; j++) {
+            const angle = ringOffset + (j + .18 + random() * .64) * angleStep;
+            const radius = Math.sqrt(innerRadius * innerRadius
+              + random() * (outerRadius * outerRadius - innerRadius * innerRadius));
+            let point = {
+              x: w * .5 + Math.cos(angle) * radius,
+              y: h * .5 + Math.sin(angle) * radius
+            };
+
+            // Pita galaksi tetap ada, tetapi tarikannya dibuat halus agar sebaran merata.
+            const inBand = random() < .12;
+            if (inBand) {
+              const axis = bandPoint(point.x / Math.max(1, w), 0);
+              const attraction = .10 + random() * .09;
+              point.y += (axis.y - point.y) * attraction + gaussian() * h * .005;
+
+              // Pastikan semua bintang tetap berada di dalam lingkaran cakupan rotasi.
+              const dx = point.x - w * .5;
+              const dy = point.y - h * .5;
+              const distance = Math.hypot(dx, dy);
+              if (distance > spinRadius) {
+                const scale = spinRadius / distance;
+                point.x = w * .5 + dx * scale;
+                point.y = h * .5 + dy * scale;
+              }
+            }
+          const chance = random();
+          const large = chance > .9988;
+          const soul = random();
+          // Setiap bintang mendapat temperamen dan "sidik cahaya" sendiri.
+          // Temperamen hanya menentukan nuansa geraknya; fase, tempo, warna,
+          // dan amplitudo tetap unik untuk setiap bintang.
+          const temperament = soul < .22 ? 'quiet'
+            : soul < .49 ? 'breather'
+            : soul < .70 ? 'heartbeat'
+            : soul < .89 ? 'wanderer'
+            : 'lumen';
+
+          const paletteRoll = random();
+          const soulColor = paletteRoll < .42 ? '226, 231, 240'   // moonlit pearl
+            : paletteRoll < .73 ? '184, 202, 227'                 // silver blue
+            : paletteRoll < .88 ? '145, 166, 202'                 // midnight ice
+            : paletteRoll < .98 ? '169, 163, 198'                 // ash lavender
+            : '212, 207, 204';                                    // pale silver
+
+          stars.push({
+            x: point.x,
+            y: point.y,
+            r: large ? 1.18 + random() * .48 : chance > .955 ? .62 + random() * .34 : .20 + random() * .32,
+            alpha: large ? .88 + random() * .10 : chance > .955 ? .62 + random() * .25 : .34 + random() * .28,
+            phase: random() * TAU,
+            phaseEcho: random() * TAU,
+            phaseHeart: random() * TAU,
+            phaseDrift: random() * TAU,
+            // Tempo dan pola tidak pernah sama persis antar bintang.
+            speed: .05 + random() * .12,
+            echoSpeed: .035 + random() * .095,
+            heartSpeed: .16 + random() * .28,
+            driftSpeed: .012 + random() * .045,
+            driftX: temperament === 'wanderer' ? .20 + random() * .42 : .05 + random() * .18,
+            driftY: temperament === 'wanderer' ? .20 + random() * .42 : .05 + random() * .18,
+            twinkleDepth: temperament === 'quiet'
+              ? .025 + random() * .055
+              : temperament === 'heartbeat' ? .07 + random() * .10
+              : temperament === 'lumen' ? .09 + random() * .12
+              : .045 + random() * .105,
+            temperament,
+            color: soulColor,
+            tint: random(),
+            sparkle: large || chance > .986 || temperament === 'lumen' && chance > .955,
+            inBand
+          });
+          }
+        }
+
+        const dustCount = Math.round(Math.min(760, Math.max(300, w * h / 1320)));
+        for (let i = 0; i < dustCount; i++) {
+          const along = random() * 1.16 - .08;
+          const p = bandPoint(along, gaussian() * .145);
+          dust.push({
+            x: p.x, y: p.y,
+            r: .08 + random() * .38,
+            alpha: .010 + random() * .055,
+            tint: random()
+          });
+        }
+
+        // Awan gas galaksi dibuat lebih besar dan saling bertumpuk,
+        // membentuk massa kabut organik alih-alih titik-titik kecil yang terpisah.
+        for (let i = 0; i < 32; i++) {
+          const along = random() * 1.16 - .08;
+          const p = bandPoint(along, gaussian() * .175);
+          const lobes = [];
+          const lobeCount = 3 + Math.floor(random() * 3);
+          for (let j = 0; j < lobeCount; j++) {
+            lobes.push({
+              ox: (random() - .5) * 1.05,
+              oy: (random() - .5) * .95,
+              scale: .38 + random() * .82,
+              tint: random()
+            });
+          }
+          clouds.push({
+            x: p.x, y: p.y, along, across: gaussian() * .175,
+            rx: w * (.032 + random() * .086),
+            ry: h * (.020 + random() * .056),
+            alpha: .010 + random() * .024,
+            tint: random(),
+            rotation: -.52 + random() * .30,
+            phase: random() * TAU,
+            flow: .00034 + random() * .00024,
+            lobes
+          });
+        }
+
+        // Awan atmosfer besar di seluruh langit: bentuk lebar seperti sapuan kuas,
+        // bergerak perlahan pada kedalaman berbeda dan tetap transparan.
+        for (let i = 0; i < 14; i++) {
+          skyClouds.push({
+            x: random() * w,
+            y: h * (.08 + random() * .84),
+            rx: w * (.20 + random() * .28),
+            ry: h * (.045 + random() * .085),
+            alpha: .009 + random() * .011,
+            tint: random(),
+            phase: random() * TAU,
+            speed: .00052 + random() * .00038,
+            drift: h * (.004 + random() * .007)
+          });
+        }
+
+        // Nodul-nodul cahaya jauh seperti wilayah pembentukan bintang.
+        for (let i = 0; i < 13; i++) {
+          const along = .015 + random() * .97;
+          const p = bandPoint(along, gaussian() * .065);
+          clusters.push({
+            x: p.x, y: p.y,
+            size: 18 + random() * 88,
+            alpha: .018 + random() * .043,
+            tint: random()
+          });
+        }
+
+        // Serat gas panjang, tipis, dan melengkung mengikuti arus galaksi.
+        for (let i = 0; i < 38; i++) {
+          const along = random() * 1.02 - .02;
+          const length = .035 + random() * .22;
+          const offset = gaussian() * .145;
+          const pointOnBand = bandPoint;
+          const start = pointOnBand(along, offset);
+          const end = pointOnBand(Math.min(1.2, along + length), offset + gaussian() * .025);
+          const mid = pointOnBand(along + length * .5, offset + gaussian() * .035);
+          wisps.push({
+            x1: start.x, y1: start.y,
+            cx: mid.x, cy: mid.y,
+            x2: end.x, y2: end.y,
+            width: .35 + random() * 1.7,
+            alpha: .012 + random() * .048,
+            tint: random()
+          });
+        }
+      }
+
+      function resize() {
+        w = window.innerWidth;
+        h = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 1.7);
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        canvas.style.width = w + 'px';
+        canvas.style.height = h + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        nebulaCanvas.width = Math.round(w * dpr);
+        nebulaCanvas.height = Math.round(h * dpr);
+        nctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        makeScene();
+        buildNebulaTexture();
+        render(performance.now());
+      }
+
+      function bandPath(context, offset = 0, start = -.12, finish = 1.13, pointFn = bandPoint) {
+        const a = pointFn(start, offset);
+        const b = pointFn(finish, offset);
+        const c1 = pointFn(start + (finish - start) * .32, offset);
+        const c2 = pointFn(start + (finish - start) * .68, offset);
+        context.beginPath();
+        context.moveTo(a.x, a.y);
+        context.bezierCurveTo(c1.x, c1.y, c2.x, c2.y, b.x, b.y);
+      }
+
+      function paintRadial(context, x, y, radius, rgb, alpha, stretchX = 1, stretchY = 1) {
+        context.save();
+        context.translate(x, y);
+        context.scale(stretchX, stretchY);
+        const g = context.createRadialGradient(0, 0, 0, 0, 0, radius);
+        g.addColorStop(0, `rgba(${rgb}, ${alpha})`);
+        g.addColorStop(.28, `rgba(${rgb}, ${alpha * .57})`);
+        g.addColorStop(.62, `rgba(${rgb}, ${alpha * .16})`);
+        g.addColorStop(1, `rgba(${rgb}, 0)`);
+        context.fillStyle = g;
+        context.beginPath();
+        context.arc(0, 0, radius, 0, TAU);
+        context.fill();
+        context.restore();
+      }
+
+      function buildNebulaTexture() {
+        const c = nctx;
+        c.clearRect(0, 0, w, h);
+        c.save();
+        c.globalCompositeOperation = 'screen';
+
+        // Cahaya dasar: lapisan gas sangat jauh yang membuat galaksi terasa luas.
+        const farGlow = [
+          [.02, .50, .42, .25, '67, 111, 153', .095],
+          [.19, .47, .44, .24, '88, 99, 148', .088],
+          [.39, .51, .46, .25, '130, 120, 160', .082],
+          [.61, .48, .45, .23, '88, 119, 158', .092],
+          [.84, .51, .41, .23, '117, 94, 145', .080],
+          [.99, .47, .30, .18, '76, 108, 148', .074]
+        ];
+        for (const [x, y, rx, ry, color, alpha] of farGlow) {
+          paintRadial(c, x * w, y * h, Math.max(w * rx, h * ry), color, alpha, 1.16, .52);
+        }
+
+        // Hamparan kabut berwarna, saling tumpang tindih seperti sapuan minyak tipis.
+        const broad = [
+          { x: .08, y: .50, rx: .38, ry: .19, color: '47, 91, 134', a: .043, rot: -.035 },
+          { x: .27, y: .47, rx: .40, ry: .20, color: '79, 88, 139', a: .045, rot: -.035 },
+          { x: .48, y: .50, rx: .39, ry: .20, color: '120, 110, 151', a: .044, rot: -.035 },
+          { x: .68, y: .48, rx: .41, ry: .20, color: '78, 108, 145', a: .046, rot: -.035 },
+          { x: .89, y: .51, rx: .36, ry: .19, color: '104, 84, 130', a: .040, rot: -.035 }
+        ];
+        for (const p of broad) {
+          c.save();
+          c.translate(p.x * w, p.y * h);
+          c.rotate(p.rot);
+          const g = c.createRadialGradient(0, 0, 0, 0, 0, Math.max(p.rx * w, p.ry * h));
+          g.addColorStop(0, `rgba(${p.color}, ${p.a})`);
+          g.addColorStop(.48, `rgba(${p.color}, ${p.a * .52})`);
+          g.addColorStop(1, `rgba(${p.color}, 0)`);
+          c.fillStyle = g;
+          c.beginPath();
+          c.ellipse(0, 0, p.rx * w, p.ry * h, 0, 0, TAU);
+          c.fill();
+          c.restore();
+        }
+
+        // Awan gas digambar terpisah pada setiap frame agar bergerak perlahan.
+
+
+        // Satu jalur cahaya utama dengan lapisan debu yang menyatu.
+        const ribbons = [
+          { offset: -.074, width: .31, rgb: '47, 82, 128', alpha: .036, blur: 42 },
+          { offset: -.038, width: .23, rgb: '77, 96, 145', alpha: .041, blur: 35 },
+          { offset:  .000, width: .19, rgb: '139, 132, 170', alpha: .061, blur: 28 },
+          { offset:  .038, width: .13, rgb: '151, 148, 179', alpha: .048, blur: 23 },
+          { offset:  .074, width: .068, rgb: '128, 154, 184', alpha: .038, blur: 19 }
+        ];
+        for (const r of ribbons) {
+          c.save();
+          c.filter = `blur(${Math.max(5, h * r.blur / 1000)}px)`;
+          c.strokeStyle = `rgba(${r.rgb}, ${r.alpha})`;
+          c.lineWidth = h * r.width;
+          c.lineCap = 'round';
+          bandPath(c, r.offset);
+          c.stroke();
+          c.restore();
+        }
+
+
+        // Celah debu gelap berlapis, bentuk khas galaksi spiral yang dramatis.
+        c.save();
+        c.lineCap = 'round';
+        c.shadowColor = 'rgba(1, 4, 15, .24)';
+        c.shadowBlur = h * .026;
+        const rift = c.createLinearGradient(0, h * .8, w, h * .18);
+        rift.addColorStop(0, 'rgba(2, 5, 17, 0)');
+        rift.addColorStop(.18, 'rgba(3, 6, 21, .055)');
+        rift.addColorStop(.48, 'rgba(3, 5, 18, .075)');
+        rift.addColorStop(.76, 'rgba(4, 6, 19, .060)');
+        rift.addColorStop(1, 'rgba(2, 5, 17, 0)');
+        c.strokeStyle = rift;
+        c.lineWidth = h * .026;
+        bandPath(c, .032, -.10, 1.10);
+        c.stroke();
+        c.shadowBlur = 0;
+        c.strokeStyle = 'rgba(2, 5, 16, .055)';
+        c.lineWidth = h * .012;
+        bandPath(c, -.038, -.10, 1.10);
+        c.stroke();
+        c.restore();
+
+        // Aksen cahaya mutiara di beberapa wilayah aktif galaksi.
+        const luminous = [
+          [.17, .49, .20, '91, 137, 176', .060],
+          [.38, .51, .18, '151, 139, 177', .062],
+          [.60, .48, .20, '121, 151, 184', .058],
+          [.83, .50, .17, '143, 125, 170', .054]
+        ];
+        for (const [x, y, size, color, alpha] of luminous) {
+          paintRadial(c, x * w, y * h, Math.max(w, h) * size, color, alpha, 1.0, .46);
+        }
+
+        // Serat-serat halus seperti benang cahaya yang merayap di dalam kabut.
+        c.save();
+        c.lineCap = 'round';
+        for (const q of wisps) {
+          const color = q.tint < .30 ? '169, 202, 229'
+            : q.tint < .58 ? '205, 188, 217'
+            : q.tint < .82 ? '125, 165, 210' : '224, 209, 224';
+          const g = c.createLinearGradient(q.x1, q.y1, q.x2, q.y2);
+          g.addColorStop(0, `rgba(${color}, 0)`);
+          g.addColorStop(.28, `rgba(${color}, ${q.alpha})`);
+          g.addColorStop(.72, `rgba(${color}, ${q.alpha * .72})`);
+          g.addColorStop(1, `rgba(${color}, 0)`);
+          c.strokeStyle = g;
+          c.lineWidth = q.width;
+          c.beginPath();
+          c.moveTo(q.x1, q.y1);
+          c.quadraticCurveTo(q.cx, q.cy, q.x2, q.y2);
+          c.stroke();
+        }
+        c.restore();
+
+        // Debu halus berpendar di lapisan paling depan kabut.
+        c.save();
+        for (const p of dust) {
+          if (p.r > .48 && p.tint > .30) continue;
+          c.fillStyle = p.tint > .70
+            ? `rgba(218, 203, 226, ${p.alpha * .62})`
+            : `rgba(174, 202, 226, ${p.alpha * .68})`;
+          c.beginPath();
+          c.arc(p.x, p.y, p.r * .68, 0, TAU);
+          c.fill();
+        }
+        c.restore();
+
+        // Gugusan kecil yang terasa seperti cahaya dari balik awan gas.
+        for (const p of clusters) {
+          const rgb = p.tint > .65 ? '212, 191, 220' : '166, 198, 226';
+          paintRadial(c, p.x, p.y, p.size, rgb, p.alpha, 1.25, .72);
+        }
+        c.restore();
+      }
+
+      function drawNebula(time) {
+        // Tekstur mahal digambar sekali saat ukuran layar berubah; saat animasi,
+        // hanya digeser amat pelan agar atmosfer tetap hidup dan ringan di HP.
+        const driftX = Math.sin(time * .000010) * w * .009;
+        const driftY = Math.cos(time * .000008) * h * .006;
+        ctx.save();
+        ctx.globalAlpha = .48;
+        ctx.filter = 'brightness(.43) saturate(.56)';
+        ctx.drawImage(nebulaCanvas, driftX, driftY, w, h);
+        ctx.filter = 'none';
+        ctx.restore();
+      }
+
+      function drawMovingClouds(time) {
+        if (reduceMotion) return;
+        const seconds = time * .001;
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+
+        // Awan gas di dalam galaksi bergerak mengikuti satu pita diagonal.
+        for (const p of clouds) {
+          const along = ((p.along + seconds * p.flow) % 1.28) - .10;
+          const drift = Math.sin(seconds * .022 + p.phase) * .012;
+          const point = bandPoint(along, p.across + drift);
+          const x = point.x;
+          const y = point.y + Math.sin(seconds * .026 + p.phase) * h * .0020;
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(p.rotation + Math.sin(seconds * .018 + p.phase) * .018);
+          ctx.filter = `blur(${Math.max(12, Math.min(25, p.ry * .30))}px)`;
+          const color = p.tint < .25 ? '43, 77, 119'
+            : p.tint < .48 ? '68, 76, 122'
+            : p.tint < .70 ? '91, 78, 119'
+            : p.tint < .88 ? '111, 106, 139' : '57, 91, 119';
+          for (const l of p.lobes) {
+            const ox = l.ox * p.rx * .72;
+            const oy = l.oy * p.ry * .72;
+            const rx = p.rx * l.scale;
+            const ry = p.ry * l.scale;
+            const radius = Math.max(rx, ry);
+            const rgb = l.tint < .34 ? color : l.tint < .68 ? '75, 94, 133' : '105, 91, 128';
+            const g = ctx.createRadialGradient(ox, oy, 0, ox, oy, radius);
+            g.addColorStop(0, `rgba(${rgb}, ${p.alpha * .68})`);
+            g.addColorStop(.42, `rgba(${rgb}, ${p.alpha * .29})`);
+            g.addColorStop(1, `rgba(${rgb}, 0)`);
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.ellipse(ox, oy, rx, ry, l.ox * .20, 0, TAU);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        // Awan jauh di seluruh langit: bergerak horizontal lebih cepat,
+        // dengan gelombang lembut agar tetap terasa seperti kabut malam.
+        for (const p of skyClouds) {
+          const x = ((p.x + seconds * p.speed * w + p.rx) % (w + p.rx * 2)) - p.rx;
+          const y = p.y + Math.sin(seconds * .018 + p.phase) * p.drift;
+          const rgb = p.tint < .38 ? '43, 67, 101'
+            : p.tint < .72 ? '66, 62, 103' : '84, 78, 112';
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(-.10 + Math.sin(seconds * .012 + p.phase) * .024);
+          ctx.filter = `blur(${Math.max(24, Math.min(58, p.ry * .68))}px)`;
+          const g = ctx.createRadialGradient(0, 0, 0, 0, 0, p.rx);
+          g.addColorStop(0, `rgba(${rgb}, ${p.alpha})`);
+          g.addColorStop(.48, `rgba(${rgb}, ${p.alpha * .42})`);
+          g.addColorStop(1, `rgba(${rgb}, 0)`);
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.rx, p.ry, 0, 0, TAU);
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+
+      function rotatedPoint(x, y, angle) {
+        const dx = x - w / 2;
+        const dy = y - h / 2;
+        const c = Math.cos(angle), s = Math.sin(angle);
+        return { x: w / 2 + dx * c - dy * s, y: h / 2 + dx * s + dy * c };
+      }
+
+      function drawDust(angle) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+        for (const p of dust) {
+          const q = angle ? rotatedPoint(p.x, p.y, angle) : p;
+          ctx.beginPath();
+          ctx.fillStyle = p.tint > .63
+            ? `rgba(193, 183, 207, ${p.alpha * .58})`
+            : `rgba(139, 166, 198, ${p.alpha * .58})`;
+          ctx.arc(q.x, q.y, p.r, 0, TAU);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function drawStars(time, angle, spinStrength) {
+        const seconds = time * .001;
+        for (const star of stars) {
+          const base = angle ? rotatedPoint(star.x, star.y, angle) : star;
+
+          // Gerak mikro memberi kesan bintang memiliki kehidupan sendiri.
+          // Sebagian nyaris diam, sebagian mengambang sangat pelan.
+          const driftX = reduceMotion ? 0 : Math.sin(seconds * star.driftSpeed + star.phaseDrift) * star.driftX;
+          const driftY = reduceMotion ? 0 : Math.cos(seconds * star.driftSpeed * .83 + star.phaseDrift * 1.31) * star.driftY;
+          const p = { x: base.x + driftX, y: base.y + driftY };
+
+          const breathRaw = reduceMotion ? .72 : (Math.sin(seconds * star.speed + star.phase) + 1) * .5;
+          const echoRaw = reduceMotion ? .68 : (Math.sin(seconds * star.echoSpeed + star.phaseEcho) + 1) * .5;
+          const breath = breathRaw * breathRaw * (3 - 2 * breathRaw);
+          const echo = echoRaw * echoRaw * (3 - 2 * echoRaw);
+          const heartbeatWave = reduceMotion ? 0 : (Math.sin(seconds * star.heartSpeed + star.phaseHeart) + 1) * .5;
+          const heartbeat = Math.pow(Math.max(0, heartbeatWave - .66) / .34, 2.8);
+
+          // Lima temperamen cahaya: tenang, bernapas, berdenyut, mengembara,
+          // dan sesekali menyala seperti kunang-kunang yang jauh.
+          let pulse;
+          switch (star.temperament) {
+            case 'quiet':
+              pulse = breath * .58 + echo * .42;
+              break;
+            case 'breather':
+              pulse = breath * .76 + echo * .24;
+              break;
+            case 'heartbeat':
+              pulse = breath * .35 + echo * .25 + heartbeat * .40;
+              break;
+            case 'wanderer':
+              pulse = breath * .48 + echo * .52;
+              break;
+            default: // lumen
+              pulse = breath * .40 + echo * .25 + heartbeat * .35;
+          }
+          pulse = Math.max(0, Math.min(1, pulse));
+          const softness = .48 + pulse * .52;
+          const alpha = Math.min(1, star.alpha * (1 - star.twinkleDepth + star.twinkleDepth * softness));
+
+          // Kilau singkat hanya muncul pada fase tertentu, bukan serempak.
+          const glintWave = reduceMotion ? 0 : (Math.sin(seconds * star.echoSpeed * .71 + star.phaseHeart * 1.73) + 1) * .5;
+          const glint = Math.pow(glintWave, star.temperament === 'lumen' ? 3.5 : 6.2);
+          const flare = star.temperament === 'lumen' ? heartbeat * .58 + glint * .42 : glint * .45;
+          const highlight = Math.min(1, pulse * .56 + flare * .78);
+          const color = star.color;
+          const moonDistance = Math.hypot(p.x - w * .5, p.y - h * .49);
+          const moonQuietZone = .88 + .12 * Math.min(1, Math.max(0, (moonDistance - 8) / 24));
+          const composedAlpha = alpha * moonQuietZone;
+
+          if (spinStrength > .08 && star.r > .6) {
+            const tail = (2.2 + star.r * 3.1) * spinStrength;
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(${color}, ${composedAlpha * .22 * spinStrength})`;
+            ctx.lineWidth = Math.max(.3, star.r * .4);
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p.x - (p.y - h / 2) * .012 * tail, p.y + (p.x - w / 2) * .012 * tail);
+            ctx.stroke();
+          }
+
+          // Cahaya inti dan halo lembut: tiap bintang punya suhu warna sendiri.
+          if (star.sparkle && highlight > .16) {
+            const glowSize = (2.6 + star.r * 3.8) * (.24 + highlight * .62);
+            const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, glowSize);
+            glow.addColorStop(0, `rgba(${color}, ${composedAlpha * .44 * highlight})`);
+            glow.addColorStop(.34, `rgba(${color}, ${composedAlpha * .18 * highlight})`);
+            glow.addColorStop(1, `rgba(${color}, 0)`);
+            ctx.fillStyle = glow;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, glowSize, 0, TAU);
+            ctx.fill();
+          }
+
+          ctx.beginPath();
+          ctx.fillStyle = `rgba(${color}, ${composedAlpha})`;
+          ctx.arc(p.x, p.y, star.r * (.88 + pulse * .12), 0, TAU);
+          ctx.fill();
+
+          // Hanya bintang istimewa yang sesekali memancarkan garis cahaya.
+          if (star.sparkle && highlight > .34) {
+            const ray = (2.2 + star.r * 2.8) * (.16 + highlight * .60);
+            const rayAlpha = composedAlpha * (.012 + .13 * Math.pow(highlight, 2));
+            ctx.save();
+            ctx.globalAlpha = rayAlpha;
+            ctx.strokeStyle = `rgb(${color})`;
+            ctx.lineWidth = .32 + highlight * .18;
+            ctx.beginPath();
+            ctx.moveTo(p.x - ray, p.y);
+            ctx.lineTo(p.x + ray, p.y);
+            ctx.moveTo(p.x, p.y - ray);
+            ctx.lineTo(p.x, p.y + ray);
+            if (star.temperament === 'lumen') {
+              ctx.moveTo(p.x - ray * .42, p.y - ray * .42);
+              ctx.lineTo(p.x + ray * .42, p.y + ray * .42);
+              ctx.moveTo(p.x + ray * .42, p.y - ray * .42);
+              ctx.lineTo(p.x - ray * .42, p.y + ray * .42);
+            }
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+      }
+
+      function drawShootingStar(time) {
+        if (!shooting && time > nextShoot && !reduceMotion) {
+          shooting = {
+            start: time,
+            x: w * (.04 + Math.random() * .82),
+            y: h * (.05 + Math.random() * .78),
+            dx: w * (.10 + Math.random() * .16) * (Math.random() < .5 ? 1 : -1),
+            dy: h * (.08 + Math.random() * .13),
+            life: 850 + Math.random() * 450
+          };
+        }
+        if (!shooting) return;
+
+        const progress = (time - shooting.start) / shooting.life;
+        if (progress >= 1) {
+          shooting = null;
+          nextShoot = time + 10000 + Math.random() * 6000;
+          return;
+        }
+
+        const x = shooting.x + shooting.dx * progress;
+        const y = shooting.y + shooting.dy * progress;
+        const fade = Math.pow(Math.sin(progress * Math.PI), .72);
+        const directionLength = Math.hypot(shooting.dx, shooting.dy) || 1;
+        const ux = shooting.dx / directionLength;
+        const uy = shooting.dy / directionLength;
+        const tailLength = Math.min(72, Math.max(38, w * .13));
+        const tx = x - ux * tailLength;
+        const ty = y - uy * tailLength;
+
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+        const trail = ctx.createLinearGradient(tx, ty, x, y);
+        trail.addColorStop(0, 'rgba(142, 170, 211, 0)');
+        trail.addColorStop(.52, `rgba(166, 193, 229, ${fade * .12})`);
+        trail.addColorStop(.88, `rgba(220, 231, 248, ${fade * .48})`);
+        trail.addColorStop(1, `rgba(255, 255, 250, ${fade})`);
+        ctx.strokeStyle = trail;
+        ctx.lineCap = 'round';
+        ctx.lineWidth = .95;
+        ctx.beginPath();
+        ctx.moveTo(tx, ty);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+
+        // Garis inti tipis membuat meteor terbaca jelas, sementara halo tetap lembut.
+        ctx.strokeStyle = `rgba(244, 247, 255, ${fade * .40})`;
+        ctx.lineWidth = .48;
+        ctx.beginPath();
+        ctx.moveTo(x - ux * tailLength * .72, y - uy * tailLength * .72);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+
+        const headGlow = ctx.createRadialGradient(x, y, 0, x, y, 10);
+        headGlow.addColorStop(0, `rgba(255, 255, 250, ${fade * .72})`);
+        headGlow.addColorStop(.28, `rgba(213, 228, 250, ${fade * .28})`);
+        headGlow.addColorStop(1, 'rgba(165, 190, 224, 0)');
+        ctx.fillStyle = headGlow;
+        ctx.beginPath();
+        ctx.arc(x, y, 7, 0, TAU);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function render(time) {
+        ctx.clearRect(0, 0, w, h);
+        drawNebula(time);
+        drawMovingClouds(time);
+
+        let progress = 0;
+        if (spinStart >= 0) {
+          progress = Math.min(1, (time - spinStart) / 7600);
+          if (progress >= 1) spinStart = -1;
+        }
+        const eased = progress < .5
+          ? 4 * progress * progress * progress
+          : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+        const angle = spinStart >= 0 ? TAU * eased : 0;
+        const strength = spinStart >= 0 ? Math.sin(progress * Math.PI) : 0;
+
+        drawDust(angle);
+        drawStars(time, angle, strength);
+        drawShootingStar(time);
+      }
+
+      function animate(time) {
+        if (time - lastFrame > 32) {
+          render(time);
+          lastFrame = time;
+        }
+        if (!reduceMotion) requestAnimationFrame(animate);
+      }
+
+      function activate() {
+        if (reduceMotion) return;
+        spinStart = performance.now();
+        touchGlow.classList.remove('active');
+        void touchGlow.offsetWidth;
+        touchGlow.classList.add('active');
+      }
+
+      document.addEventListener('pointerdown', activate, { passive: true });
+      window.addEventListener('resize', resize, { passive: true });
+      window.addEventListener('orientationchange', () => requestAnimationFrame(resize), { passive: true });
+
+      nextShoot = performance.now() + 7000;
+      resize();
+      if (!reduceMotion) requestAnimationFrame(animate);
+      else render(0);
+    })();
+  </script>
+</body>
+</html>
 
